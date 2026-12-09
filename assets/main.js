@@ -6,7 +6,7 @@
 
   const links = [
     ["01", "Projects", "projects/"],
-    ["02", "Writing", "writing/"],
+    ["02", "Experience", "experience/"],
     ["03", "About", "about/"],
   ];
 
@@ -51,7 +51,7 @@
         <span>© ${new Date().getFullYear()} Noah Fedder</span>
         <nav>
           <a href="https://github.com/NoahFedder01" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="${base}about/">Contact</a>
+          <a href="${base}experience/">Résumé</a>
         </nav>
       </div>`;
   }
