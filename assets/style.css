@@ -154,7 +154,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; mar
 .prose p { margin: 0 0 1.1em; }
 .prose h2 { font-size: 28px; margin: 1.6em 0 .5em; }
 
-.about-split { display: grid; grid-template-columns: 280px 1fr; gap: 56px; }
+.about-split { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 56px; }
 .portrait { aspect-ratio: 4 / 5; border-radius: 14px; border: 1px solid var(--rule);
   background: repeating-linear-gradient(135deg, var(--paper-2) 0 12px, transparent 12px 24px), var(--card);
   display: grid; place-items: center; font: 12px var(--mono); color: var(--ink-soft); }
@@ -188,6 +188,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; mar
 .skills .pills { padding: 0; }
 .skills .pill { font-size: 13px; padding: 6px 11px; color: var(--ink); }
 
+/* Project list */
+.project { scroll-margin-top: 80px; }
+.project__links { display: flex; gap: 16px; }
+.project .pills { margin-top: 20px; padding-top: 0; }
+
 /* Tiers diagram */
 .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
 .tier { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; background: var(--card); }
@@ -197,9 +202,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; mar
 @media (max-width: 700px) { .tiers { grid-template-columns: 1fr; } }
 
 .facts { border: 1px solid var(--rule); border-radius: 14px; background: var(--card); padding: 22px; margin: 0;
-  display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; font-size: 15px; align-self: start; }
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; font-size: 15px; align-self: start; }
 .facts dt { font: 12px/1.7 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
-.facts dd { margin: 0; }
+.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--rule); padding: 40px 0 56px; margin-top: 40px; }

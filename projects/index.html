@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Noah Fedder</title>
-  <meta name="description" content="Projects by Noah Fedder: test automation, a Wordle solver, a C++ data structure library, and an Arduino control system.">
+  <meta name="description" content="Projects by Noah Fedder: a Wordle solver, a test suite translator, an Arduino control system, and a C++ data structure library.">
   <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,71 +24,78 @@
       </div>
     </section>
 
-    <section class="section" id="test-translator">
+    <!-- Each project follows the same shape: heading, prose, three highlight boxes, tags. -->
+
+    <section class="section project" id="wordle">
       <div class="frame">
         <div class="section__head">
-          <div><p class="eyebrow">No. 004 · 2026 · Work</p><h2>Test suite translator</h2></div>
+          <div><p class="eyebrow">No. 01 · 2025 · Personal</p><h2>Wordle solver &amp; optimizer</h2></div>
+          <a class="section__link" href="https://github.com/NoahFedder01/wordle" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </div>
+        <div class="prose">
+          <p>A set of C++ algorithms that solve Wordle using information theory and letter-frequency analysis.</p>
+          <p>For every five-letter English word, the solver computes the expected information gain (entropy) of guessing it: how evenly that guess splits the remaining possible answers. Ranking every word this way shows which opening guess is best.</p>
+        </div>
+        <div class="tiers">
+          <div class="tier"><span>Method</span><h4>Entropy ranking</h4><p>Score each guess by the expected information it reveals.</p></div>
+          <div class="tier"><span>Result</span><h4>&gt;97% reduction</h4><p>On average, the first guess removes over 97% of possible answers.</p></div>
+          <div class="tier"><span>Best opener</span><h4>TARSE</h4><p>The highest-ranked starting word.</p></div>
+        </div>
+        <div class="pills"><span class="pill">C++</span><span class="pill">Information theory</span><span class="pill">Algorithms</span></div>
+      </div>
+    </section>
+
+    <section class="section project" id="test-translator">
+      <div class="frame">
+        <div class="section__head">
+          <div><p class="eyebrow">No. 02 · 2026 · Work</p><h2>Test suite translator</h2></div>
         </div>
         <div class="prose">
           <p>A Python pipeline that translates Tricentis Tosca (<code>.tsu</code>) test suites into Playwright TypeScript tests, built ahead of a company-wide move from Tosca to open-source test automation.</p>
-          <p>Sending every test to a model would cost too much, so the translator works in three tiers and only escalates when the cheaper tier can't finish the job:</p>
+          <p>Sending every test to a model would cost too much, so the translator works in three tiers and only escalates when the cheaper tier can't finish the job. Every AI decision is also recorded in a hash map, so a model reviews each pattern once and after that it's handled by the rules. The more tests it sees, the less it spends on tokens.</p>
         </div>
         <div class="tiers">
           <div class="tier"><span>Tier 1</span><h4>Deterministic rules</h4><p>Known patterns map straight to Playwright code with no model call.</p></div>
           <div class="tier"><span>Tier 2</span><h4>AI-assisted mapping</h4><p>A model resolves lines the rules don't recognize.</p></div>
           <div class="tier"><span>Tier 3</span><h4>Fully agentic</h4><p>An agent closes whatever gap remains.</p></div>
         </div>
-        <div class="prose" style="margin-top:24px">
-          <p>The rules also learn. Every AI decision is recorded in a hash map, so a model reviews each pattern once and after that it's handled by the deterministic tier. The more tests the pipeline sees, the less it spends on tokens.</p>
-        </div>
-        <div class="pills" style="margin-top:8px"><span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">TypeScript</span><span class="pill">LLMs</span><span class="pill">MCP</span><span class="pill">Cursor</span></div>
+        <div class="pills"><span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">TypeScript</span><span class="pill">LLMs</span><span class="pill">MCP</span></div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="frame grid">
-        <article class="card reveal" id="wordle">
-          <div class="card__media glyph"><span>H(<b>X</b>)</span><small>-97% on guess one</small></div>
-          <div class="card__body">
-            <p class="card__meta"><span>No. 003</span><span>2025</span><span>personal</span></p>
-            <h3><a href="https://github.com/NoahFedder01/wordle" target="_blank" rel="noreferrer">Wordle solver &amp; optimizer</a></h3>
-            <ul>
-              <li>C++ algorithms that solve Wordle using information theory and letter-frequency analysis.</li>
-              <li>Computes the entropy (expected information gain) of every five-letter English word to rank starting guesses.</li>
-              <li>The first guess cuts the possible answers by more than 97% on average. The best opener is <em>tarse</em>.</li>
-            </ul>
-            <div class="pills"><span class="pill">C++</span><span class="pill">Entropy</span><span class="pill">Algorithms</span></div>
-            <a class="card__link" href="https://github.com/NoahFedder01/wordle" target="_blank" rel="noreferrer">View on GitHub →</a>
-          </div>
-        </article>
+    <section class="section project" id="water-level">
+      <div class="frame">
+        <div class="section__head">
+          <div><p class="eyebrow">No. 03 · Electronics lab</p><h2>Autonomous water level control</h2></div>
+        </div>
+        <div class="prose">
+          <p>A battery-powered, Arduino-based mechatronic system that keeps the water in a tank at its target level.</p>
+          <p>I soldered and assembled the full control board myself, keeping the signals between the sensors and the microcontroller clean.</p>
+        </div>
+        <div class="tiers">
+          <div class="tier"><span>Sense</span><h4>Photodiodes</h4><p>Light-sensing diodes act as optical sensors for the water level.</p></div>
+          <div class="tier"><span>Decide</span><h4>Arduino</h4><p>The microcontroller reads the sensors and decides when to pump.</p></div>
+          <div class="tier"><span>Act</span><h4>Pump circuit</h4><p>Custom circuitry switches the pump on and off.</p></div>
+        </div>
+        <div class="pills"><span class="pill">Arduino</span><span class="pill">Circuit design</span><span class="pill">Soldering</span></div>
+      </div>
+    </section>
 
-        <article class="card reveal" id="water-level">
-          <div class="card__media glyph"><span>≈ <b>h</b>(t)</span><small>water level control</small></div>
-          <div class="card__body">
-            <p class="card__meta"><span>No. 002</span><span>Electronics lab</span></p>
-            <h3>Autonomous water level control</h3>
-            <ul>
-              <li>A battery-powered Arduino system that keeps a tank at its target water level.</li>
-              <li>Photodiodes act as optical sensors and switch the pump through custom circuitry.</li>
-              <li>I soldered and assembled the whole control board, with clean signals between the sensors and the microcontroller.</li>
-            </ul>
-            <div class="pills"><span class="pill">Arduino</span><span class="pill">Circuit design</span><span class="pill">Soldering</span></div>
-          </div>
-        </article>
-
-        <article class="card reveal" id="data-structures">
-          <div class="card__media glyph"><span>O(<b>log</b> n)</span><small>trees · graphs · hashes</small></div>
-          <div class="card__body">
-            <p class="card__meta"><span>No. 001</span><span>Academic</span></p>
-            <h3>C++ data structure library</h3>
-            <ul>
-              <li>Binary search trees, graphs, and hash tables, written from scratch in C++.</li>
-              <li>Bitwise operations and parallelism keep CPU work and memory use down.</li>
-              <li>Big-O analysis confirms logarithmic search and insertion.</li>
-            </ul>
-            <div class="pills"><span class="pill">C++</span><span class="pill">Data structures</span><span class="pill">Performance</span></div>
-          </div>
-        </article>
+    <section class="section project" id="data-structures">
+      <div class="frame">
+        <div class="section__head">
+          <div><p class="eyebrow">No. 04 · Academic</p><h2>C++ data structure library</h2></div>
+        </div>
+        <div class="prose">
+          <p>A library of core data structures written from the ground up in C++.</p>
+          <p>Bitwise operations and parallel processing keep CPU work and memory use down, and Big-O analysis confirms logarithmic search and insertion.</p>
+        </div>
+        <div class="tiers">
+          <div class="tier"><span>Structure</span><h4>Binary search trees</h4><p>Ordered storage with logarithmic search and insertion.</p></div>
+          <div class="tier"><span>Structure</span><h4>Graphs</h4><p>Nodes and edges for modeling connections.</p></div>
+          <div class="tier"><span>Structure</span><h4>Hash tables</h4><p>Fast lookup by key.</p></div>
+        </div>
+        <div class="pills"><span class="pill">C++</span><span class="pill">Data structures</span><span class="pill">Performance</span></div>
       </div>
     </section>
   </main>

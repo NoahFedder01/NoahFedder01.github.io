@@ -48,10 +48,10 @@
   if (footer) {
     footer.innerHTML = `
       <div class="frame site-footer__inner">
-        <span>© ${new Date().getFullYear()} Noah Fedder</span>
+        <span>${new Date().getFullYear()} Noah Fedder</span>
         <nav>
           <a href="https://github.com/NoahFedder01" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="${base}experience/">Résumé</a>
+          <a href="${base}experience/">Resume</a>
         </nav>
       </div>`;
   }
